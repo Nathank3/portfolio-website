@@ -3,7 +3,7 @@ nav .wrap{max-width:1500px}
 nav .links a[aria-current=true]{color:light-dark(#5634ac,#d9c5ff);background:var(--paper2)}
 nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 .hero{min-height:clamp(680px,54vw,960px);background:var(--paper)}
-.hero .scene{background:#36135c url(media/nairobi.png) right center/100% 100% no-repeat}
+.hero .scene{background:#35195c}
 .hero .scene svg{position:absolute;bottom:12%;height:auto;width:100%;aspect-ratio:16/9;transform:translateY(13%)}
 .drive{animation-delay:-12s}
 .petal{pointer-events:none}
@@ -69,3 +69,49 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 @media(min-width:1480px){.wa-float{display:flex}}
 @keyframes drive{from{transform:translateX(-1160px)}to{transform:translateX(760px)}}
 .drive{animation-delay:-14s}
+.hero .scene{background:#35195c;isolation:isolate;overflow:hidden}
+.landscape,#skyLife{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#skyLife{height:40%}
+.sky-controls{position:absolute;z-index:3;right:4%;top:22px;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 15px;border:2px solid #251436;background:#fff9ea;color:#301c46;border-radius:22px;box-shadow:0 3px #251436;font:600 15px Fredoka,system-ui}
+.sky-controls time{padding-right:10px;font-variant-numeric:tabular-nums}
+.sky-controls button,.sky-controls select{appearance:auto;color:inherit;background:none;border:0;cursor:pointer;height:38px;min-width:38px;border-radius:14px;font:inherit}
+.sky-controls select{padding:0 5px;background:#ebdfff;color:#452084;color-scheme:light}
+.sky-controls button{font:700 19px system-ui}
+.sky-controls button:hover,.sky-controls button[aria-pressed=true]{background:#5b37a9;color:white}
+#sound[aria-pressed=false]{text-decoration:line-through 2px}
+.hero .scene .matatu{position:absolute;left:63%;bottom:12%;width:clamp(74px,9vw,172px);aspect-ratio:150/68;padding:0;background:none;border:0;cursor:pointer;animation:ride 23s linear infinite;animation-delay:-14s}
+.hero .scene .matatu svg{position:static;display:block;transform:none;width:100%;height:100%;overflow:visible}
+@keyframes ride{from{transform:translateX(calc(-63vw - 100%))}to{transform:translateX(38vw)}}
+.hero .scene .matatu:is(:hover,:focus-visible){animation-play-state:paused}
+.hero .scene .matatu:focus-visible,.still .scene .matatu{animation:none;left:63%}
+.scene[data-sky=night] .matatu::after{content:"";position:absolute;left:98%;top:52%;width:95%;height:41%;background:linear-gradient(95deg,#fff8b6cc,transparent);clip-path:polygon(0 22%,100% 0,100% 100%,0 55%);pointer-events:none}
+#ticket:not(:empty){position:absolute;bottom:23%;left:68%;transform:translateX(-50%);white-space:nowrap;background:#fff3bd;color:#331b50;border:2px solid;border-radius:16px;padding:7px 15px;font:600 17px Fredoka,system-ui;box-shadow:0 3px}
+.still .petal,.still .bounce{animation-play-state:paused}
+@media(max-width:1050px) and (min-width:821px){.landscape{width:120%;left:-15%}}
+@media(max-width:820px){
+
+ .sky-controls{top:8px;right:9px;font-size:13px;padding:2px 4px 2px 10px}
+ .sky-controls button,.sky-controls select{height:34px;min-width:34px}
+ #ticket:not(:empty){left:50%;bottom:32%;font-size:14px}
+ .hero .scene .matatu{animation-duration:14s;animation-delay:-9s}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:not(.still) .scene .matatu{animation:ride 23s linear -14s infinite!important}
+}
+#localClock{display:none}
+@media(max-width:820px){
+ #eat{display:none}
+ #localClock{display:inline}
+ .sky-controls{right:auto;left:8px;padding:2px}
+ .sky-controls select{width:74px}
+ .sky-controls button{min-width:34px}
+ .landscape{object-fit:fill;width:120%;left:-18%}
+}
+@media(max-width:360px){.player small{font-size:12px}}
+@media(min-width:821px) and (max-width:1100px){.sky-controls{right:1%;top:10px}}
+@media(min-width:821px) and (max-width:920px){.sky-controls time{display:none}#localClock{display:inline}}
+@media(prefers-reduced-motion:reduce){.hero:not(.still) .scene .matatu:focus-visible{animation:none!important}}
+@media(max-width:820px){.hero .petal{display:none}}
+@media(min-width:821px){.still .petal{visibility:hidden}}
+
+@media(min-width:700px) and (max-width:820px){.landscape{width:100%;left:0}}

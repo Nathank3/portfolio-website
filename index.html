@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathan Kimeu | Implementation Project Manager in Nairobi</title>
 <meta name="description" content="Explore Nathan Kimeu’s laboratory software rollouts, web development, design and AI video work in Nairobi, Kenya.">
-<link rel="preload" as="image" href="media/nairobi.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -409,17 +409,27 @@ html.locked,html.locked body{overflow:hidden}
 </aside>
 
 <header class="hero" id="top">
-  <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-      <g class="drive"><g transform="translate(980 716)">
+  <div class="scene">
+    <canvas id="skyLife" aria-hidden="true"></canvas>
+    <div class="sky-controls" role="group" aria-label="Nairobi skyline controls">
+      <time id="eat" aria-label="Time in Nairobi"></time>
+      <select id="hour" aria-label="Choose skyline lighting">
+        <option value="auto">Live</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="sunset">Sunset</option><option value="night">Night</option>
+      </select>
+      <button id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button>
+      <button id="sound" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false">♫</button>
+    </div>
+    <button class="matatu" aria-label="Catch the Nate Express" title="Catch the Nate Express">
+      <svg viewBox="0 0 150 68" aria-hidden="true">
         <g class="bounce"><rect x="0" y="0" width="150" height="54" rx="14" fill="#f2c14e"/><rect x="0" y="30" width="150" height="10" fill="#6b4fc0"/>
         <rect x="14" y="8" width="26" height="18" rx="4" fill="#3b2a3e"/><rect x="46" y="8" width="26" height="18" rx="4" fill="#3b2a3e"/><rect x="78" y="8" width="26" height="18" rx="4" fill="#3b2a3e"/><path d="M112 8 h22 a10 10 0 0 1 10 10 v8 h-32z" fill="#3b2a3e"/><text x="75" y="52" text-anchor="middle" font-family="Fredoka" font-size="11" font-weight="700" fill="#fff">NATE EXPRESS</text></g>
         <circle cx="34" cy="56" r="12" fill="#22182f"/><circle cx="118" cy="56" r="12" fill="#22182f"/><circle cx="34" cy="56" r="4" fill="#ccc"/><circle cx="118" cy="56" r="4" fill="#ccc"/>
-      </g></g>
-          </svg>
+      </svg>
+    </button>
+    <span id="ticket" role="status"></span>
   </div>
   <div class="panel">
-    <div class="player"><img src="media/me.jpg" alt="" width="64" height="64"><div><strong>Hi, I’m Nate!</strong><small>Nairobi, Kenya</small></div></div>
+    <div class="player"><img src="media/me.jpg" alt="" width="64" height="64"><div><strong>Hi, I’m Nate!</strong><small>Nairobi, Kenya<span id="localClock"></span></small></div></div>
     <h1>Nathan Kimeu</h1>
     <div class="role">Implementation Project Manager</div>
     <p class="lead">I help labs switch to new software, from mapping how teams work to training them for launch. I also build websites and create AI videos.</p>
@@ -811,6 +821,100 @@ const gOpen=f=>{const g=gfx[f.dataset.n],im=gBox.querySelector('img');im.src=g.i
 gEl.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)gOpen(f)});
 gEl.addEventListener('keydown',e=>{const f=e.target.closest('figure');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gOpen(f)}});
 gBox.addEventListener('click',e=>{if(e.target===gBox)gBox.close()});
+})();
+</script>
+<script>
+(()=>{
+ const scene=document.querySelector('.hero .scene'), byId=id=>document.getElementById(id);
+ const clock=byId('eat'), select=byId('hour'), motion=byId('motion'), sound=byId('sound');
+ const localTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+ let target,layer;
+ function update(){
+   const time=localTime.format(new Date()), hour=Number(time.slice(0,2));
+   clock.textContent=time+' EAT';byId('localClock').textContent=' · '+time+' EAT';
+   const live=hour<5||hour>=19?'night':hour<8?'dawn':hour<17?'day':'sunset';
+   const mode=select.value==='auto'?live:select.value;
+   if(mode===target)return;
+   target=mode;
+   const img=new Image();
+   img.alt='';img.className='landscape';img.fetchPriority='high';
+   img.onload=()=>{
+     if(mode!==target)return;
+     const old=layer;layer=img;
+     scene.insertBefore(img,byId('skyLife'));
+     scene.dataset.sky=mode;
+     if(old){img.animate([{opacity:0},{opacity:1}],{duration:paused?0:650}).finished.then(()=>old.remove())}
+   };
+   img.onerror=()=>{target=null;if(!layer)scene.style.backgroundImage='url(media/nairobi.png)'};
+   img.src='media/'+mode+'.webp';
+ }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=reduced.matches;
+ function syncMotion(){
+   scene.closest('header').classList.toggle('still',paused);
+   motion.textContent=paused?'▶':'Ⅱ';
+   motion.ariaLabel=motion.title=paused?'Play motion':'Pause motion';
+ }
+ motion.onclick=()=>{paused=!paused;syncMotion()};
+ reduced.addEventListener('change',()=>{paused=reduced.matches;syncMotion()});
+ syncMotion();select.onchange=update;update();setInterval(update,15000);
+ const bus=scene.querySelector('.matatu'),ticket=byId('ticket');
+ let timeout,rides=0;
+ const messages=['Karibu Nairobi!','Next stop, KICC!','Safari njema!'];
+ bus.onclick=()=>{
+   ticket.textContent=messages[rides++%messages.length];
+   clearTimeout(timeout);timeout=setTimeout(()=>ticket.textContent='',2800);
+   if(audio?.state==='running') {tone(392,.14,.05);tone(523,.18,.04,.15)}
+ };
+ let audio,ambient;
+ function tone(hz,duration,volume,delay=0,end=hz){
+   const t=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain();
+   osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(end,t+duration);
+   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(volume,t+duration*.2);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   osc.connect(gain).connect(audio.destination);osc.start(t);osc.stop(t+duration);
+ }
+ function ambience(){
+   const night=scene.dataset.sky==='night';
+   tone(146.83,4,.022);tone(220,4,.013);
+   for(let n=0;n<3;n++)tone(night?2800:1450,.11,.008,.6+n*.17,night?3050:2200);
+ }
+ sound.onclick=async()=>{
+   if(!window.AudioContext){sound.disabled=true;return}
+   audio??=new AudioContext();
+   const play=sound.getAttribute('aria-pressed')!=='true';
+   if(play){await audio.resume();ambience();ambient=setInterval(ambience,4100)}
+   else{clearInterval(ambient);await audio.suspend()}
+   sound.setAttribute('aria-pressed',String(play));
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&sound.getAttribute('aria-pressed')==='true')sound.click()});
+ const sky=byId('skyLife'),ctx=sky.getContext('2d');
+ let visible=true,t=0,last=0;
+ new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(scene);
+ function frame(now){
+   requestAnimationFrame(frame);
+   if(!visible||paused||now-last<40){if(!visible||paused)last=now;return}
+   t+=Math.min(100,now-last)/1000;last=now;
+   const w=sky.clientWidth,h=sky.clientHeight;
+   if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
+   ctx.clearRect(0,0,w,h);
+   if(scene.dataset.sky==='night'){
+     for(let i=1;i<45;i++){
+       ctx.fillStyle='rgba(255,245,214,'+(.48+.47*Math.sin(t*2+i))+')';
+       const x=(i*.618%1)*w,y=(i*i*.137%1)*h*.92;
+       ctx.fillRect(x-2,y,5,1);ctx.fillRect(x,y-2,1,5);
+     }
+   }else{
+     ctx.strokeStyle='#382047';ctx.lineWidth=1.7;
+     for(let i=0;i<5;i++){
+       const x=w*(1.15-((t+10)%36)/26)+i*19,y=h*(.63+.065*Math.sin(t*.6))+(i%2?9:-6)*i*.55;
+       const wing=Math.sin(t*6+i*2)*4;
+       ctx.beginPath();ctx.moveTo(x-7,y+wing);ctx.quadraticCurveTo(x-3,y-3,x,y+1);
+       ctx.quadraticCurveTo(x+3,y-3,x+7,y+wing);ctx.stroke();
+     }
+   }
+ }
+ requestAnimationFrame(frame);
 })();
 </script>
 </body>
