@@ -1,0 +1,71 @@
+body{background-image:none}
+nav .wrap{max-width:1500px}
+nav .links a[aria-current=true]{color:light-dark(#5634ac,#d9c5ff);background:var(--paper2)}
+nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
+.hero{min-height:clamp(680px,54vw,960px);background:var(--paper)}
+.hero .scene{background:#36135c url(media/nairobi.png) right center/100% 100% no-repeat}
+.hero .scene svg{position:absolute;bottom:12%;height:auto;width:100%;aspect-ratio:16/9;transform:translateY(13%)}
+.drive{animation-delay:-12s}
+.petal{pointer-events:none}
+.hero .panel{margin:48px 0 80px max(6vw,(100vw - 1320px)/2);width:min(45vw,540px);padding:clamp(25px,2.6vw,42px);background:#fff9ea;border:3px solid #281638;border-radius:26px;box-shadow:0 7px #281638,inset 0 0 0 5px #fff9ea,inset 0 0 0 7px #ead6b7}
+.player{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.player img{border-radius:50%;border:3px solid #301843;object-fit:cover;box-shadow:0 3px #eab957}
+.player strong,.player small{display:block}
+.player strong{font:600 21px Fredoka,system-ui}
+.player small{font-size:14px;font-weight:700;color:#675270}
+.hero h1{font-size:clamp(38px,4.8vw,72px);letter-spacing:-.035em}
+.hero .role{margin:7px 0 14px;font-size:clamp(18px,1.7vw,24px);color:#653ab6}
+.hero .lead{line-height:1.48;margin:0 0 20px;font-size:clamp(16px,1.25vw,18px)}
+.hero .proof{background:#f4e8d3;border-radius:14px;gap:0;padding:13px 0;margin-bottom:22px}
+.hero .proof div{background:none;padding:0 8px;text-align:center;border-radius:0}
+.hero .proof div+div{border-left:1px solid #d6c2a8}
+.hero .ctas{margin:0}
+.hero .tag,#picker button{clip-path:none;border:2px solid #29173a;border-radius:12px;box-shadow:0 4px #29173a;cursor:pointer}
+.hero .tag{flex:auto;padding:10px 12px}
+.hero .tag:hover{color:white;background:#482596}
+#picker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 28px}
+#picker button{background:#fff9ea;color:#321e49;font:600 17px Fredoka,system-ui;padding:14px 6px;white-space:pre-wrap}
+#picker button:hover{background:#ffe1a2}
+#picker button[aria-pressed=true]{background:#5834ae;color:white;transform:translateY(3px);box-shadow:0 1px #29173a}
+#picker button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.quest[hidden]{display:none}
+.quest .side{align-self:start;background:linear-gradient(145deg,#6944bf,#402179);box-shadow:0 5px #26163a}
+.quest .side svg{pointer-events:none;opacity:.1}
+.quest .side dt{opacity:1}
+.quest .side .q{color:#ffe69b}
+.quest:hover .side{transform:none}
+.quest .body{display:flex;flex-direction:column}
+.quest .loot{order:-1;margin:0 0 22px}
+@media(min-width:821px) and (max-width:1050px){
+ nav .wrap{padding-inline:2vw;gap:6px}
+ nav .links a{padding-inline:7px;font-size:14px}
+ .hero .panel{width:48vw;margin-left:4vw}
+ .hero .scene{background-size:120% 100%;background-position:75% center}
+}
+@media(max-width:820px){
+ .hero{min-height:0;padding:0 0 12px}
+ .hero .scene{height:clamp(210px,60vw,340px);background-size:cover;background-position:93% center}
+ .hero .scene svg{width:155%;left:-30%}
+ .hero .panel{width:auto;margin:-10px 13px 10px;padding:22px}
+ .player{margin-bottom:12px;gap:10px}
+ .player img{width:48px;height:48px}
+ .player strong{font-size:18px}
+ .hero h1{font-size:clamp(33px,10vw,54px)}
+ .hero .role{margin:6px 0 10px}
+ .hero .lead{margin-bottom:14px}
+ .hero .proof{margin-bottom:16px}
+ .hero .proof span{font-size:12px}
+ .hero .ctas{gap:8px}
+ .hero .ctas .tag{padding:9px 5px;font-size:15px}
+ #picker{grid-template-columns:1fr 1fr}
+ #picker button{font-size:15px}
+}
+@media(max-width:360px){.hero .panel{padding:18px}.hero .ctas .tag{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.band:not(.night):not(.contact) .kicker,.loot b{color:light-dark(#993b11,#ffb980)}
+.night .kicker{color:#ffc394}
+.gfx .gstar{background:#963915}
+.wa-float{display:none}
+@media(min-width:1480px){.wa-float{display:flex}}
+@keyframes drive{from{transform:translateX(-1160px)}to{transform:translateX(760px)}}
+.drive{animation-delay:-14s}
