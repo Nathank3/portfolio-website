@@ -670,7 +670,7 @@ const sites=[
  {u:"https://nuvemite.com",h:"nuvemite.com",t:"Nuvemite Technologies",d:"Software company site, rebuilt in React",i:"media/shot-nuvemite.jpg",p:"The old static site had outdated content, broken links and problems on phones.",r:"Rebuilt in React, with updates going live straight from GitHub."},
  {u:"https://fgck-uthasyo.pages.dev/",h:"fgck-uthasyo.pages.dev",t:"FGCK Uthasyo",d:"Church website, Makueni County",i:"media/shot-fgck.jpg"}
 ];
-document.getElementById('sitelist').innerHTML=sites.map(x=>`<a class="site reveal" href="${esc(x.u)}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${esc(x.h)}</span></div><div class="shot"><img src="${esc(x.i)}" alt="${esc(x.t)} home page" loading="lazy"></div><div class="cap"><b>${esc(x.t)}</b><small>${esc(x.d)}</small>${x.p?`<p class="story"><em>Problem</em>${esc(x.p)}</p><p class="story"><em>Result</em>${esc(x.r)}</p>`:`<span class="todo">Story to add: what the client needed and what changed.</span>`}<span class="live">Visit live ↗</span></div></a>`).join('');
+document.getElementById('sitelist').innerHTML=sites.map(x=>`<a class="site reveal" href="${esc(x.u)}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${esc(x.h)}</span></div><div class="shot"><img src="${esc(x.i)}" alt="${esc(x.t)} home page" loading="lazy"></div><div class="cap"><b>${esc(x.t)}</b><small>${esc(x.d)}</small>${x.p?`<p class="story"><em>Problem</em>${esc(x.p)}</p><p class="story"><em>Result</em>${esc(x.r)}</p>`:``}<span class="live">Visit live ↗</span></div></a>`).join('');
 
 const more=[
  {x:"Design tools",t:"Canva job-card template",d:"A job-card template I designed in Canva for Nuvemite, still in use."},
