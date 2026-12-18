@@ -69,7 +69,7 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 @media(min-width:1480px){.wa-float{display:flex}}
 @keyframes drive{from{transform:translateX(-1160px)}to{transform:translateX(760px)}}
 .drive{animation-delay:-14s}
-.hero .scene{background:#35195c;isolation:isolate;overflow:hidden}
+.hero .scene{background:#35195c;isolation:isolate;overflow:hidden;container-type:inline-size}
 .landscape,#skyLife{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 #skyLife{height:40%}
 .sky-controls{position:absolute;z-index:3;right:4%;top:22px;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 15px;border:2px solid #251436;background:#fff9ea;color:#301c46;border-radius:22px;box-shadow:0 3px #251436;font:600 15px Fredoka,system-ui}
@@ -79,11 +79,13 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 .sky-controls button{font:700 19px system-ui}
 .sky-controls button:hover,.sky-controls button[aria-pressed=true]{background:#5b37a9;color:white}
 #sound[aria-pressed=false]{text-decoration:line-through 2px}
-.hero .scene .matatu{position:absolute;left:63%;bottom:12%;width:clamp(74px,9vw,172px);aspect-ratio:150/68;padding:0;background:none;border:0;cursor:pointer;animation:ride 23s linear infinite;animation-delay:-14s}
+.hero .scene .matatu{position:absolute;left:0;bottom:12%;width:clamp(74px,9vw,172px);aspect-ratio:150/68;padding:0;background:none;border:0;cursor:pointer;animation:ride 23s linear infinite;animation-delay:-14s}
 .hero .scene .matatu svg{position:static;display:block;transform:none;width:100%;height:100%;overflow:visible}
-@keyframes ride{from{transform:translateX(calc(-63vw - 100%))}to{transform:translateX(38vw)}}
+@keyframes ride{from{transform:translateX(-100%)}to{transform:translateX(100cqw)}}
 .hero .scene .matatu:is(:hover,:focus-visible){animation-play-state:paused}
-.hero .scene .matatu:focus-visible,.still .scene .matatu{animation:none;left:63%}
+.hero .scene .matatu:focus-visible{animation:none;left:63%}
+.hero.still .scene .matatu{animation-play-state:paused}
+@media(min-width:821px){.hero .panel{margin-bottom:calc(108px + min(4.5vw,86px))}}
 .scene[data-sky=night] .matatu::after{content:"";position:absolute;left:98%;top:52%;width:95%;height:41%;background:linear-gradient(95deg,#fff8b6cc,transparent);clip-path:polygon(0 22%,100% 0,100% 100%,0 55%);pointer-events:none}
 #ticket:not(:empty){position:absolute;bottom:23%;left:68%;transform:translateX(-50%);white-space:nowrap;background:#fff3bd;color:#331b50;border:2px solid;border-radius:16px;padding:7px 15px;font:600 17px Fredoka,system-ui;box-shadow:0 3px}
 .still .petal,.still .bounce{animation-play-state:paused}
@@ -96,7 +98,8 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
  .hero .scene .matatu{animation-duration:14s;animation-delay:-9s}
 }
 @media(prefers-reduced-motion:reduce){
- .hero:not(.still) .scene .matatu{animation:ride 23s linear -14s infinite!important}
+ .hero .scene .matatu{left:63%}
+ .hero:not(.still) .scene .matatu{left:0;animation:ride 23s linear -14s infinite!important}
 }
 #localClock{display:none}
 @media(max-width:820px){
@@ -110,7 +113,7 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 @media(max-width:360px){.player small{font-size:12px}}
 @media(min-width:821px) and (max-width:1100px){.sky-controls{right:1%;top:10px}}
 @media(min-width:821px) and (max-width:920px){.sky-controls time{display:none}#localClock{display:inline}}
-@media(prefers-reduced-motion:reduce){.hero:not(.still) .scene .matatu:focus-visible{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hero:not(.still) .scene .matatu:focus-visible{animation:none!important;left:63%}}
 @media(max-width:820px){.hero .petal{display:none}}
 @media(min-width:821px){.still .petal{visibility:hidden}}
 
