@@ -375,6 +375,7 @@ html.locked,html.locked body{overflow:hidden}
   <div class="links">
     <a href="#sites">Websites</a><a href="#quests">Case studies</a><a href="#video">Video lab</a><a href="#graphics">Graphics</a><a href="#levels">Career</a><a href="#inventory">Skills</a><a href="#contact">Contact</a>
   </div>
+  <button type="button" id="xp" aria-haspopup="dialog" aria-controls="passport" title="Open your achievements"><span aria-hidden="true">★</span> <b>0 XP</b><i></i></button>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
 
@@ -408,6 +409,16 @@ html.locked,html.locked body{overflow:hidden}
   </svg>
 </aside>
 
+<dialog id="passport" aria-labelledby="passTitle">
+ <div class="passTop"><div><small>NAIROBI • PLAYER ONE</small><h2 id="passTitle">Your achievements</h2></div><form method="dialog"><button aria-label="Close achievements" autofocus>×</button></form></div>
+ <div class="passBody">
+  <div id="scoreline"></div><progress max="100" value="0" aria-label="Experience points"></progress>
+  <ol id="badges"></ol>
+  <small id="saveNote"></small>
+  <button type="button" id="notices" aria-pressed="true">Notifications on</button>
+ </div>
+</dialog>
+<div role="status" id="unlock" aria-atomic="true"></div>
 <header class="hero" id="top">
   <div class="scene">
     <canvas id="skyLife" aria-hidden="true"></canvas>
@@ -917,5 +928,6 @@ gBox.addEventListener('click',e=>{if(e.target===gBox)gBox.close()});
  requestAnimationFrame(frame);
 })();
 </script>
+<script src="media/player.js"></script>
 </body>
 </html>
