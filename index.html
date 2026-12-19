@@ -457,7 +457,12 @@ html.locked,html.locked body{overflow:hidden}
         <option value="auto">Live</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="sunset">Sunset</option><option value="night">Night</option>
       </select>
       <button id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button>
-      <button id="sound" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false">♫</button>
+      <button id="sound" aria-label="Sound · Off" title="Choose sound" aria-expanded="false" aria-controls="sounds" data-playing="false">♫</button>
+      <div id="sounds" role="group" aria-label="Choose a soundscape" hidden>
+        <button data-track="off" aria-pressed="true">Off</button>
+        <button data-track="doba" aria-pressed="false">Nairobi Doba</button>
+        <button data-track="savanna" aria-pressed="false">Savanna</button>
+      </div>
     </div>
     <button class="matatu" aria-label="Catch the Nate Express" title="Catch the Nate Express">
       <svg viewBox="0 0 150 68" aria-hidden="true">
@@ -957,6 +962,7 @@ gEl.addEventListener('keydown',e=>{const f=e.target.closest('figure');if(f&&(e.k
 gBox.addEventListener('click',e=>{if(e.target===gBox)gBox.close()});
 })();
 </script>
+<script src="media/sound.js"></script>
 <script>
 (()=>{
  const scene=document.querySelector('.hero .scene'), byId=id=>document.getElementById(id);
@@ -998,30 +1004,8 @@ gBox.addEventListener('click',e=>{if(e.target===gBox)gBox.close()});
  bus.onclick=()=>{
    ticket.textContent=messages[rides++%messages.length];
    clearTimeout(timeout);timeout=setTimeout(()=>ticket.textContent='',2800);
-   if(audio?.state==='running') {tone(392,.14,.05);tone(523,.18,.04,.15)}
  };
- let audio,ambient;
- function tone(hz,duration,volume,delay=0,end=hz){
-   const t=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain();
-   osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(end,t+duration);
-   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(volume,t+duration*.2);
-   gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-   osc.connect(gain).connect(audio.destination);osc.start(t);osc.stop(t+duration);
- }
- function ambience(){
-   const night=scene.dataset.sky==='night';
-   tone(146.83,4,.022);tone(220,4,.013);
-   for(let n=0;n<3;n++)tone(night?2800:1450,.11,.008,.6+n*.17,night?3050:2200);
- }
- sound.onclick=async()=>{
-   if(!window.AudioContext){sound.disabled=true;return}
-   audio??=new AudioContext();
-   const play=sound.getAttribute('aria-pressed')!=='true';
-   if(play){await audio.resume();ambience();ambient=setInterval(ambience,4100)}
-   else{clearInterval(ambient);await audio.suspend()}
-   sound.setAttribute('aria-pressed',String(play));
- };
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&sound.getAttribute('aria-pressed')==='true')sound.click()});
+ startSoundMenu(scene,sound);
  const sky=byId('skyLife'),ctx=sky.getContext('2d');
  let visible=true,t=0,last=0;
  new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(scene);
