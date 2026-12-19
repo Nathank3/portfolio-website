@@ -194,3 +194,10 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
  #stopStory p{font-size:16px}
 }
 @media(max-width:380px){#lv button:nth-child(n){font-size:12px}#lv span{padding-inline:3px}}
+nav .hiring{flex:none;border:2px solid currentColor;color:light-dark(#4b2a80,#ebdfff);font:600 15px Fredoka,system-ui;padding:10px 14px;border-radius:13px;text-decoration:none}
+nav .hiring:hover{background:#422668;color:white}
+@media(max-width:1340px){nav .hiring span{display:none}}
+@media(min-width:821px) and (max-width:1340px){nav .wrap{padding-inline:2vw;gap:8px}nav .links a,nav .links a:last-child{padding-inline:7px;font-size:14px}}
+@media(min-width:821px) and (max-width:960px){nav .links a,nav .links a:last-child{padding-inline:5px;font-size:13px}nav .hiring{padding-inline:8px}}
+@media(max-width:550px){nav .wrap{gap:6px;padding-inline:10px}nav .crest{font-size:0;gap:0}nav .hiring{padding:10px 8px;font-size:14px}}
+@media(max-width:360px){nav .hiring{font-size:13px;padding-inline:5px}nav .wrap{padding-inline:7px}}
