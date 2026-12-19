@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 68" aria-hidden="true">
+        <g class="bounce"><rect x="0" y="0" width="150" height="54" rx="14" fill="#f2c14e"/><rect x="0" y="30" width="150" height="10" fill="#6b4fc0"/>
+        <rect x="14" y="8" width="26" height="18" rx="4" fill="#3b2a3e"/><rect x="46" y="8" width="26" height="18" rx="4" fill="#3b2a3e"/><rect x="78" y="8" width="26" height="18" rx="4" fill="#3b2a3e"/><path d="M112 8 h22 a10 10 0 0 1 10 10 v8 h-32z" fill="#3b2a3e"/><text x="75" y="52" text-anchor="middle" font-family="Fredoka" font-size="11" font-weight="700" fill="#fff">NATE EXPRESS</text></g>
+        <circle cx="34" cy="56" r="12" fill="#22182f"/><circle cx="118" cy="56" r="12" fill="#22182f"/><circle cx="34" cy="56" r="4" fill="#ccc"/><circle cx="118" cy="56" r="4" fill="#ccc"/>
+      </svg>
+    

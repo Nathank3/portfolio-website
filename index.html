@@ -3,6 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://nathan-kimeu.pages.dev/">
+<link rel="icon" type="image/svg+xml" href="media/nk.svg">
+<link rel="apple-touch-icon" href="media/touch.png">
+<meta name="theme-color" content="#29183f">
+<meta name="author" content="Nathan Kimeu">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Kimeu">
+<meta property="og:title" content="Nathan Kimeu | Implementation Project Manager in Nairobi">
+<meta property="og:description" content="Explore Nathan Kimeu’s laboratory software rollouts, websites and creative projects on an interactive journey through Nairobi.">
+<meta property="og:url" content="https://nathan-kimeu.pages.dev/">
+<meta property="og:image" content="https://nathan-kimeu.pages.dev/media/nairobi-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan Kimeu, Implementation Project Manager, against the Nairobi skyline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nathan Kimeu | Implementation Project Manager in Nairobi">
+<meta name="twitter:description" content="Explore Nathan Kimeu’s laboratory software rollouts, websites and creative projects on an interactive journey through Nairobi.">
+<meta name="twitter:image" content="https://nathan-kimeu.pages.dev/media/nairobi-share.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://nathan-kimeu.pages.dev/","name":"Nathan Kimeu | Implementation Project Manager in Nairobi","mainEntity":{"@type":"Person","@id":"https://nathan-kimeu.pages.dev/#nathan","name":"Nathan Kimeu","url":"https://nathan-kimeu.pages.dev/","image":"https://nathan-kimeu.pages.dev/media/me.jpg","jobTitle":"Implementation Project Manager","worksFor":{"@type":"Organization","name":"Nuvemite"},"sameAs":["https://www.linkedin.com/in/nathan-kimeu/","https://github.com/Nathank3"]}}</script>
+<script>
+const nairobiClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+function lightAt(hour){return hour<5||hour>=19?'night':hour<8?'dawn':hour<17?'day':'sunset'}
+function skylineURL(mode){return 'media/'+mode+(matchMedia('(max-width: 700px)').matches?'-small':'')+'.webp'}
+const skyHint=document.createElement('link');
+skyHint.rel='preload';skyHint.as='image';skyHint.fetchPriority='high';
+skyHint.href=skylineURL(lightAt(Number(nairobiClock.format(new Date()).slice(0,2))));
+document.head.append(skyHint);
+</script>
 <title>Nathan Kimeu | Implementation Project Manager in Nairobi</title>
 <meta name="description" content="Explore Nathan Kimeu’s laboratory software rollouts, web development, design and AI video work in Nairobi, Kenya.">
 
@@ -698,7 +726,7 @@ const vids=[
  {f:"elena",series:"Elena, a Dretmox explainer series",t:"The Document That Almost Reached the Wrong Person",d:"A familiar name is not proof of permission: sharing files with the right person."},
  {f:"receipt",series:"Worlds, a new Dretmox series",t:"The Never-Ending Receipt",d:"A shopkeeper's till prints a receipt that just won't stop, until a simple digital system clears the counter.",nw:1}
 ];
-document.getElementById('reel').innerHTML=vids.map(v=>`<figure><video controls playsinline preload="none" poster="media/${v.f}.jpg" src="media/${v.f}.mp4"></video><span class="series">${esc(v.series)}${v.nw?' <em class="new">New</em>':''}</span><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></figure>`).join('');
+document.getElementById('reel').innerHTML=vids.map(v=>`<figure><video controls playsinline preload="none" data-poster="media/${v.f}.jpg" src="media/${v.f}.mp4"></video><span class="series">${esc(v.series)}${v.nw?' <em class="new">New</em>':''}</span><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></figure>`).join('');
 
 const sites=[
  {u:"https://yettdeestudyabroad.com",h:"yettdeestudyabroad.com",t:"Yett-Dee Study Abroad",d:"Study-abroad consultancy for East and West Africa",i:"media/shot-yettdee.jpg",p:"Students needed clear answers on cost, eligibility and funding, and an obvious next step.",r:"One site built around a free consultation, delivered and signed off by the client."},
@@ -734,6 +762,11 @@ const lv=[
  ];
  const root=document.querySelector('#careerLine'),rail=root.querySelector('.rail'),story=root.querySelector('#stopStory');
  const bus=root.querySelector('.shuttle'),path=root.querySelector('path');
+ const lightRoute=()=>rail.style.setProperty('--route-image','url('+skylineURL('night')+')');
+ if('IntersectionObserver' in window){
+   const nearby=new IntersectionObserver(([e])=>{if(e.isIntersecting){lightRoute();nearby.disconnect()}},{rootMargin:'800px'});
+   nearby.observe(rail);
+ }else lightRoute();
  bus.append(document.querySelector('.matatu svg').cloneNode(true));
  let current=0,distances=[],position=0,frame;
  const labels=lv.map((entry,i)=>{
@@ -928,12 +961,12 @@ gBox.addEventListener('click',e=>{if(e.target===gBox)gBox.close()});
 (()=>{
  const scene=document.querySelector('.hero .scene'), byId=id=>document.getElementById(id);
  const clock=byId('eat'), select=byId('hour'), motion=byId('motion'), sound=byId('sound');
- const localTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+ const localTime=nairobiClock;
  let target,layer;
  function update(){
    const time=localTime.format(new Date()), hour=Number(time.slice(0,2));
    clock.textContent=time+' EAT';byId('localClock').textContent=' · '+time+' EAT';
-   const live=hour<5||hour>=19?'night':hour<8?'dawn':hour<17?'day':'sunset';
+   const live=lightAt(hour);
    const mode=select.value==='auto'?live:select.value;
    if(mode===target)return;
    target=mode;
@@ -947,7 +980,7 @@ gBox.addEventListener('click',e=>{if(e.target===gBox)gBox.close()});
      if(old){img.animate([{opacity:0},{opacity:1}],{duration:paused?0:650}).finished.then(()=>old.remove())}
    };
    img.onerror=()=>{target=null;if(!layer)scene.style.backgroundImage='url(media/nairobi.png)'};
-   img.src='media/'+mode+'.webp';
+   img.src=skylineURL(mode);
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let paused=reduced.matches;
@@ -1017,6 +1050,16 @@ gBox.addEventListener('click',e=>{if(e.target===gBox)gBox.close()});
  }
  requestAnimationFrame(frame);
 })();
+</script>
+<script>
+{
+ const loadPoster=v=>{v.poster=v.dataset.poster};
+ const videos=document.querySelectorAll('video[data-poster]');
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(rows=>rows.forEach(row=>{if(row.isIntersecting){loadPoster(row.target);observer.unobserve(row.target)}}),{rootMargin:'650px'});
+  videos.forEach(v=>observer.observe(v));
+ }else videos.forEach(loadPoster);
+}
 </script>
 <script src="media/player.js"></script>
 </body>

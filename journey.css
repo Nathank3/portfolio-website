@@ -127,7 +127,7 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 #xp:focus-visible,#passport :focus-visible{outline:3px solid #ee802d;outline-offset:2px}
 #passport{color-scheme:light;color:#2b1a40;background:#fff9ec;border:3px solid #261736;border-radius:24px;padding:0;width:min(450px,94vw);max-height:90dvh;box-shadow:0 6px #261736;overscroll-behavior:contain}
 #passport::backdrop{background:#1c0d38a8;backdrop-filter:blur(3px)}
-.passTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 20px;color:white;background:#452379 url(media/night.webp) center 19%/cover;background-blend-mode:multiply;position:sticky;top:0;z-index:1}
+.passTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 20px;color:white;background:#452379 url(media/night-small.webp) center 19%/cover;background-blend-mode:multiply;position:sticky;top:0;z-index:1}
 .passTop small{font:700 12px system-ui;letter-spacing:.13em;color:#ffda82}
 .passTop h2{font-size:clamp(22px,6vw,31px)}
 #passport .passTop button{width:38px;height:38px;border:0;border-radius:50%;background:#fff4d8;color:#30194b;font-size:26px}
@@ -149,7 +149,7 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 @media(max-width:355px){nav .crest{font-size:0}}
 /* Nate Express career route */
 #careerLine{border:3px solid #251636;border-radius:26px;overflow:hidden;box-shadow:0 6px #251636;color:#2a183e;background:#fff9ec}
-.rail{position:relative;background:#211840 url(media/night.webp) center 57%/cover;height:320px;isolation:isolate}
+.rail{position:relative;background:#211840 var(--route-image,none) center 57%/cover;height:320px;isolation:isolate}
 .rail::before{content:"";position:absolute;inset:0;background:linear-gradient(#180d4080,#190c4155 55%,transparent);z-index:-1}
 .track,#lv{position:absolute;inset:0;width:100%;height:100%}
 .track{fill:none;pointer-events:none}
