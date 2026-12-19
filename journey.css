@@ -147,3 +147,50 @@ nav .links a:last-child{background:#352052;color:white;padding-inline:21px}
 @media(min-width:821px) and (max-width:1160px){nav .wrap{gap:6px;padding-inline:1.5vw;flex-wrap:nowrap}nav .links a,nav .links a:last-child{padding-inline:6px;font-size:14px}nav .crest{font-size:0;gap:0;flex:none}}
 @media(max-width:440px){nav .wrap{padding-inline:12px;gap:8px}nav .crest{font-size:16px;gap:6px}#xp{font-size:13px;padding-inline:7px}.passBody{padding:12px}#badges a{gap:6px}}
 @media(max-width:355px){nav .crest{font-size:0}}
+/* Nate Express career route */
+#careerLine{border:3px solid #251636;border-radius:26px;overflow:hidden;box-shadow:0 6px #251636;color:#2a183e;background:#fff9ec}
+.rail{position:relative;background:#211840 url(media/night.webp) center 57%/cover;height:320px;isolation:isolate}
+.rail::before{content:"";position:absolute;inset:0;background:linear-gradient(#180d4080,#190c4155 55%,transparent);z-index:-1}
+.track,#lv{position:absolute;inset:0;width:100%;height:100%}
+.track{fill:none;pointer-events:none}
+#lv{display:grid;grid-template-columns:repeat(6,1fr);padding:0 2%;align-items:start}
+#lv button,.trip button{font:600 16px Fredoka,system-ui;color:inherit;cursor:pointer}
+#lv button{display:grid;justify-items:center;padding:0;margin:80px 0 0;background:none;border:0;gap:9px}
+#lv button:nth-child(even){margin-top:145px}
+#lv b,.trip button{display:grid;place-items:center;background:#fff8e6;border:3px solid #291541;border-radius:50%;width:46px;height:46px;box-shadow:0 3px #271638}
+#lv span{color:white;background:#24163e;border-radius:12px;padding:5px 12px}
+#lv button[aria-pressed=true] b,#lv button:hover b,.trip button:enabled:hover{background:#ffcc51}
+#lv button[aria-pressed=true] span{background:#ffe090;color:#2a183e}
+#lv button:focus-visible b,.trip button:focus-visible{outline:3px solid #ff8f41;outline-offset:4px}
+.shuttle{pointer-events:none;position:absolute;width:78px;left:0;top:-27px;filter:drop-shadow(0 3px 1px #25154299)}
+.shuttle svg{overflow:visible}
+.shuttle .bounce{animation:none}
+.fare{display:grid;grid-template-columns:195px 1fr;border-top:3px solid #28153b}
+.trip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#ffe9bc;border-right:2px dashed #b68a59}
+.trip div,.fares{display:flex;gap:10px}
+.trip button{font:700 24px system-ui;padding:0 0 4px}
+.trip button:disabled{opacity:.4;cursor:default}
+#careerLine small{font:600 16px Fredoka,system-ui;color:#663da0}
+.trip small{letter-spacing:.07em;text-transform:uppercase}
+#stopStory{padding:26px 34px;min-height:284px}
+#stopStory h3{font-size:clamp(24px,3vw,34px);margin:4px 0 12px}
+#stopStory p{max-width:76ch;line-height:1.5;margin-bottom:14px}
+.fares{gap:6px;flex-wrap:wrap}
+.fares span{background:#eee3ff;border-radius:8px;padding:4px 10px;font:700 14px Nunito,system-ui;color:#502d83}
+#stopStory a{display:inline-block;margin-top:14px;color:#5c36a4;font-weight:700}
+@media(max-width:820px){
+ .rail{height:302px;background-position:70% 50%}
+ #lv{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;padding:0 5% 0 1%}
+ #lv button:nth-child(n){margin-top:53px;font-size:14px;gap:6px}
+ #lv button:nth-child(4){grid-area:2/3}
+ #lv button:nth-child(5){grid-area:2/2}
+ #lv button:nth-child(6){grid-area:2/1}
+ #lv span{padding:4px 6px}
+ .shuttle{width:56px}
+ .fare{display:block}
+ .trip{flex-direction:row;justify-content:space-between;padding:10px 18px 13px;border:0;border-bottom:2px dashed #b68a59}
+ .trip button{width:42px;height:42px}
+ #stopStory{padding:18px;min-height:0}
+ #stopStory p{font-size:16px}
+}
+@media(max-width:380px){#lv button:nth-child(n){font-size:12px}#lv span{padding-inline:3px}}

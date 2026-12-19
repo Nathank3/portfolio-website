@@ -586,8 +586,22 @@ html.locked,html.locked body{overflow:hidden}
 
 <section class="band" id="levels" style="background:var(--paper2)">
   <div class="wrap">
-    <div class="head"><div><span class="kicker">Career</span><h2>How I levelled up</h2></div><p>From fixing computers to leading software rollouts, with web and design work alongside the whole way.</p></div>
-    <div class="levels" id="lv"></div>
+    <div class="head"><div><span class="kicker">Career map</span><h2>Ride the Nate Express</h2></div><p>Pick a stop to follow my journey from repairing computers to leading software rollouts.</p></div>
+    <div id="careerLine">
+      <div class="rail">
+        <svg class="track" aria-hidden="true"><path stroke="#26173c" stroke-width="16"/><path stroke="#ffd05c" stroke-width="10"/><path stroke="#5b3266" stroke-width="2" stroke-dasharray="8 7"/></svg>
+        <div id="lv" role="group" aria-label="Career stops"></div>
+        <div class="shuttle" aria-hidden="true"></div>
+      </div>
+      <div class="fare">
+        <div class="trip">
+          <small id="stopCount"></small>
+          <div><button id="prevStop" type="button" aria-label="Previous career stop">←</button>
+          <button id="nextStop" type="button" aria-label="Next career stop">→</button></div>
+        </div>
+        <article id="stopStory" aria-live="polite" aria-atomic="true"></article>
+      </div>
+    </div>
     <p class="talk">Think I'd fit your team? <a href="#contact">Let's talk</a> <span aria-hidden="true">or</span> <a href="https://wa.me/254746750740" target="_blank" rel="noopener">message me on WhatsApp</a></p>
   </div>
 </section>
@@ -708,7 +722,82 @@ const lv=[
  {y:"2025 to now",t:"Nuvemite",d:"Started as graphic designer, then became Implementation Project Manager for IMARA LIMS.",now:1},
  {y:"2026 to now",t:"Dretmox Technologies",d:"Co-founder. Business solutions analysis: process mapping, requirements and testing, including the Hoja47 system.",now:1}
 ];
-document.getElementById('lv').innerHTML=lv.map((l,i)=>`<div class="lv${l.now?' now':''}"><div class="gem">Lv ${i+1}</div><div class="card"><span class="yrs">${esc(l.y)}</span><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p></div></div>`).join('');
+{
+ const stops=[
+  ['Betech','I earned my first tech pay at Betech College Annex in 2013. During school holidays I fixed hardware and software problems. Later, I taught students how to use the same computers I’d been repairing.',['Troubleshooting','Teaching']],
+  ['Kirinyaga','While I was working at Betech during the holidays, I studied Information Technology at Kirinyaga University. I earned a BSc in Information Technology.',['Information technology'],'View my skills','#inventory'],
+  ['Makueni','I joined the County Assembly as an ICT attaché, returned as an intern and later volunteered as a web administrator. I kept bills and Assembly business up to date online and built a recruitment app that reached the demo stage.',['Web administration','App development'],'Explore side quests','#side'],
+  ['Freelance','I design websites and automate enquiries for clients. For Yett-Dee Study Abroad, I organised courses, costs and destinations around one question students had: how do I book a free consultation?',['Web design','Automation'],'See the Yett-Dee case study','#quests',1],
+  ['Nuvemite','I started in graphic design and moved into managing IMARA LIMS implementations. At NAS Servair, I led the rollout from kickoff to completion. Across the lab projects, I trained 150+ users.',['Project delivery','User testing','Training'],'Explore IMARA rollouts','#quests',0],
+  ['Dretmox','I co-founded Dretmox Technologies. For Hoja47, I mapped how parliamentary business moves between people and turned those steps into requirements for tracking documents, sending notifications and controlling access.',['Business analysis','Process mapping'],'See the Hoja47 case study','#quests',3]
+ ];
+ const root=document.querySelector('#careerLine'),rail=root.querySelector('.rail'),story=root.querySelector('#stopStory');
+ const bus=root.querySelector('.shuttle'),path=root.querySelector('path');
+ bus.append(document.querySelector('.matatu svg').cloneNode(true));
+ let current=0,distances=[],position=0,frame;
+ const labels=lv.map((entry,i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.innerHTML='<b>0'+(i+1)+'</b><span>'+stops[i][0]+'</span>';
+  button.setAttribute('aria-controls','stopStory');
+  button.setAttribute('aria-label','Stop '+(i+1)+', '+entry.t+', '+entry.y);
+  button.onclick=()=>selectStop(i);
+  root.querySelector('#lv').append(button);return button;
+ });
+ function place(distance){
+   position=distance;
+   const point=path.getPointAtLength(distance);
+   bus.style.transform='translate('+point.x+'px,'+point.y+'px) translate(-50%,-100%)';
+ }
+ function layout(){
+   cancelAnimationFrame(frame);
+   const box=rail.getBoundingClientRect();
+   distances=[];
+   let d='',last;
+   labels.forEach((btn,i)=>{
+     const rect=btn.firstElementChild.getBoundingClientRect(),x=rect.x+rect.width/2-box.x,y=rect.y+rect.height/2-box.y;
+     if(!last)d='M'+x+' '+y;
+     else if(Math.abs(x-last.x)<1){
+       const turn=x+Math.min(78,box.width-x-12);
+       d+=' C'+turn+' '+last.y+' '+turn+' '+y+' '+x+' '+y;
+     }else{
+       const mid=(x+last.x)/2;
+       d+=' C'+mid+' '+last.y+' '+mid+' '+y+' '+x+' '+y;
+     }
+     path.setAttribute('d',d);distances.push(path.getTotalLength());last={x,y};
+   });
+   rail.querySelectorAll('.track path').forEach(p=>p.setAttribute('d',d));place(distances[current]);
+ }
+ function selectStop(i){
+   current=i;
+   const entry=lv[i],[,text,skills,action,href,quest]=stops[i];
+   labels.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+   root.querySelector('#stopCount').textContent='Stop 0'+(i+1)+' / 06';
+   root.querySelector('#prevStop').disabled=i===0;
+   root.querySelector('#nextStop').disabled=i===labels.length-1;
+   story.innerHTML='<small>'+entry.y+'</small><h3>'+esc(entry.t)+'</h3><p>'+esc(text)+'</p><div class="fares">'+skills.map(skill=>'<span>'+esc(skill)+'</span>').join('')+'</div>';
+   if(action){
+     const link=document.createElement('a');link.href=href;link.textContent=action+' →';
+     if(quest!==undefined)link.onclick=()=>chooseQuest(quest);
+     story.append(link);
+   }
+   cancelAnimationFrame(frame);
+   const start=position,end=distances[i],now=performance.now();
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.hero.still'))return place(end);
+   function move(t){
+     const f=Math.min(1,Math.max(0,(t-now)/Math.min(1000,300+Math.abs(end-start)*.65)));
+     place(start+(end-start)*f*f*(3-2*f));if(f<1)frame=requestAnimationFrame(move);
+   }
+   frame=requestAnimationFrame(move);
+ }
+ root.querySelector('#prevStop').onclick=()=>selectStop(current-1);
+ root.querySelector('#nextStop').onclick=()=>selectStop(current+1);
+ root.querySelector('#lv').onkeydown=e=>{
+   const next={ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:5}[e.key];
+   if(next!==undefined&&labels[next]){e.preventDefault();selectStop(next);labels[next].focus()}
+ };
+ layout();selectStop(0);new ResizeObserver(layout).observe(rail);
+}
 
 const sk=[
  {h:"Delivery",i:["Implementation planning","Milestones and dependencies","User acceptance testing","Risk and issue escalation"]},
